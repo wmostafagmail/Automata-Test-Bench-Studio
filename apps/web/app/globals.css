@@ -4,18 +4,33 @@
 
 :root {
   color-scheme: light;
+  --app-bg: #eef1f6;
+  --panel-bg: rgba(249, 250, 252, 0.78);
+  --sidebar-bg: linear-gradient(180deg, rgba(246, 247, 250, 0.92) 0%, rgba(237, 240, 245, 0.92) 100%);
+  --surface-bg: #f4f6f9;
+  --border-soft: rgba(15, 23, 42, 0.08);
 }
 
 body {
-  @apply min-h-screen bg-sand text-slate antialiased;
+  height: 100vh;
+  color: #10212b;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--app-bg);
   background-image:
-    radial-gradient(circle at top left, rgba(201, 91, 45, 0.18), transparent 24%),
-    radial-gradient(circle at bottom right, rgba(25, 54, 45, 0.14), transparent 30%),
-    linear-gradient(135deg, #f6f0e5 0%, #f4efe4 45%, #ebe7dd 100%);
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.92), transparent 25%),
+    radial-gradient(circle at top right, rgba(209, 216, 228, 0.64), transparent 28%),
+    linear-gradient(180deg, #edf1f6 0%, #e7ebf2 100%);
+  font-feature-settings: "ss01" on, "cv01" on;
 }
 
 * {
   scrollbar-width: thin;
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
 }
 
 pre {
@@ -23,3 +38,13 @@ pre {
   word-break: break-word;
 }
 
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.16);
+}

@@ -67,7 +67,7 @@ export class PlaywrightRunner implements BaseTestRunner {
       },
       {
         key: "project",
-        label: "Browser Project",
+        label: "Target Browser",
         type: "select",
         required: false,
         defaultValue: "all",

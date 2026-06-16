@@ -1,6 +1,5 @@
-import { Dashboard } from "../components/dashboard";
+import { HomeWorkbench } from "../components/home-workbench";
 
 export default function HomePage() {
-  return <Dashboard />;
+  return <HomeWorkbench />;
 }
-

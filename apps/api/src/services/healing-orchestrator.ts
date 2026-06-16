@@ -170,7 +170,7 @@ export class HealingOrchestrator {
 
     const client = new OpenAI({
       apiKey: apiKey || "ollama",
-      baseURL: provider.endpoint || undefined
+      baseURL: this.resolveOpenAiCompatibleBaseUrl(provider)
     });
     const response = await client.chat.completions.create({
       model: provider.model,
@@ -191,5 +191,17 @@ export class HealingOrchestrator {
       unifiedDiff: string;
     };
   }
-}
 
+  private resolveOpenAiCompatibleBaseUrl(provider: ProviderConfig) {
+    if (!provider.endpoint) {
+      return provider.providerId === "ollama" ? "http://localhost:11434/v1" : undefined;
+    }
+
+    if (provider.providerId !== "ollama") {
+      return provider.endpoint;
+    }
+
+    const trimmed = provider.endpoint.replace(/\/+$/, "");
+    return trimmed.endsWith("/v1") ? trimmed : `${trimmed}/v1`;
+  }
+}

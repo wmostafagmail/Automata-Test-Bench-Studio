@@ -7,6 +7,15 @@ export async function registerWorkspaceRoutes(
   workspaceService: WorkspaceService
 ) {
   app.get("/workspace/current", async () => workspaceService.getCurrentWorkspace());
+  app.post("/workspace/pick", async (_request, reply) => {
+    try {
+      return await workspaceService.pickWorkspaceWithNativeDialog();
+    } catch (error) {
+      return reply.status(400).send({
+        message: error instanceof Error ? error.message : "Workspace picker failed."
+      });
+    }
+  });
 
   app.post("/workspace/select", async (request, reply) => {
     const parsed = workspaceSelectionSchema.safeParse(request.body);
@@ -23,4 +32,3 @@ export async function registerWorkspaceRoutes(
     }
   });
 }
-

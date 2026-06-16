@@ -21,9 +21,20 @@
     "test:web": "npm --workspace @qa-suite/web run test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.11.3",
+    "@playwright/test": "^1.61.0",
     "@types/node": "^22.15.30",
+    "@usebruno/cli": "^3.4.2",
+    "appium": "^3.5.0",
+    "axe-core": "^4.12.1",
+    "loki": "^0.35.1",
+    "newman": "^6.2.2",
     "npm-run-all": "^4.1.5",
+    "playwright": "^1.61.0",
     "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
   }
 }
-

@@ -1,6 +1,7 @@
 import { access } from "node:fs/promises";
 import { constants } from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { DatabaseService } from "./database-service.js";
 
 export class WorkspaceService {
@@ -27,6 +28,40 @@ export class WorkspaceService {
     return this.getCurrentWorkspace();
   }
 
+  async pickWorkspaceWithNativeDialog() {
+    if (process.platform !== "darwin") {
+      throw new Error("Native folder picker is currently supported on macOS only.");
+    }
+
+    const result = spawnSync(
+      "osascript",
+      [
+        "-e",
+        'try',
+        "-e",
+        'POSIX path of (choose folder with prompt "Select the target project workspace")',
+        "-e",
+        'on error number -128',
+        "-e",
+        'return ""',
+        "-e",
+        'end try'
+      ],
+      { encoding: "utf8" }
+    );
+
+    if (result.status !== 0) {
+      throw new Error(result.stderr.trim() || "Unable to open the macOS folder picker.");
+    }
+
+    const selectedPath = result.stdout.trim();
+    if (!selectedPath) {
+      throw new Error("Workspace selection was cancelled.");
+    }
+
+    return this.selectWorkspace(selectedPath);
+  }
+
   getCurrentWorkspace() {
     const row = this.database.db
       .prepare(`SELECT value FROM app_state WHERE key = 'current_workspace'`)
@@ -42,4 +77,3 @@ export class WorkspaceService {
     };
   }
 }
-

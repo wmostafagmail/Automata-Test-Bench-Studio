@@ -2,14 +2,22 @@ import {
   HealingSuggestion,
   ProviderConfig,
   RunnerInputField,
+  SetupAudit,
   TestRunResult,
-  TestRunnerMetadata
+  TestRunnerMetadata,
+  ToolPreflight,
+  ToolInstallSession,
+  ToolInstallState
 } from "@qa-suite/core";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4001";
 
 export interface ToolWithInputs extends TestRunnerMetadata {
   requiredInputs: RunnerInputField[];
+  installState: ToolInstallState;
+  runnerAvailable: boolean;
+  selectable: boolean;
+  supportsInstall: boolean;
 }
 
 export interface WorkspaceState {
@@ -28,11 +36,22 @@ export interface RunDetails {
   report: TestRunResult["report"] | null;
 }
 
+export interface InstallDetails extends ToolInstallSession {}
+export interface ProviderModelsResponse {
+  models: string[];
+}
+export interface ToolCommandSuggestionsResponse {
+  toolId: string;
+  suggestions: string[];
+  source: string;
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const hasBody = init?.body !== undefined;
   const response = await fetch(`${API_URL}${path}`, {
     ...init,
     headers: {
-      "Content-Type": "application/json",
+      ...(hasBody ? { "Content-Type": "application/json" } : {}),
       ...(init?.headers ?? {})
     },
     cache: "no-store"
@@ -49,7 +68,20 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 export const api = {
   apiUrl: API_URL,
   getTools: () => request<ToolWithInputs[]>("/tools"),
+  getToolCommands: (toolId: string) =>
+    request<ToolCommandSuggestionsResponse>(`/tools/${toolId}/commands`),
+  getToolPreflight: (toolId: string) => request<ToolPreflight>(`/tools/${toolId}/preflight`),
+  getSetupAudit: () => request<SetupAudit>("/setup/audit"),
+  startSetupBootstrap: (workspacePath: string) =>
+    request<InstallDetails>("/setup/bootstrap", {
+      method: "POST",
+      body: JSON.stringify({ workspacePath })
+    }),
   getWorkspace: () => request<WorkspaceState>("/workspace/current"),
+  pickWorkspace: () =>
+    request<WorkspaceState>("/workspace/pick", {
+      method: "POST"
+    }),
   setWorkspace: (workspacePath: string) =>
     request<WorkspaceState>("/workspace/select", {
       method: "POST",
@@ -59,6 +91,11 @@ export const api = {
   saveProvider: (provider: ProviderConfig, apiKey?: string) =>
     request<ProviderConfig[]>("/settings/llm", {
       method: "PUT",
+      body: JSON.stringify({ provider, apiKey })
+    }),
+  fetchProviderModels: (provider: ProviderConfig, apiKey?: string) =>
+    request<ProviderModelsResponse>("/settings/llm/models", {
+      method: "POST",
       body: JSON.stringify({ provider, apiKey })
     }),
   startRun: (payload: {
@@ -88,6 +125,16 @@ export const api = {
   rerun: (runId: string) =>
     request<TestRunResult>(`/runs/${runId}/rerun`, {
       method: "POST"
-    })
+    }),
+  installTool: (toolId: string, workspacePath: string) =>
+    request<InstallDetails>(`/tools/${toolId}/install`, {
+      method: "POST",
+      body: JSON.stringify({ workspacePath })
+    }),
+  installAllTools: (workspacePath: string) =>
+    request<InstallDetails>("/tools/install-all", {
+      method: "POST",
+      body: JSON.stringify({ workspacePath })
+    }),
+  getInstall: (sessionId: string) => request<InstallDetails>(`/tool-installs/${sessionId}`)
 };
-

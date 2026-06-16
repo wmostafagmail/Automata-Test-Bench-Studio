@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export type ToolStatus = "available" | "coming-soon";
+export type ToolInstallState = "not-installed" | "installing" | "installed" | "failed";
 export type InputFieldType =
   | "text"
   | "textarea"
@@ -19,6 +20,56 @@ export interface TestRunnerMetadata {
   limitations: string[];
   defaultCommand?: string;
   docsUrl?: string;
+}
+
+export interface ToolInstallSession {
+  id: string;
+  toolId: string;
+  workspacePath: string;
+  status: "queued" | "running" | "installed" | "failed";
+  startedAt: string;
+  finishedAt?: string;
+  exitCode?: number | null;
+  rawLogs: string;
+  actionRequired?: string;
+  manualCommand?: string;
+  openedExternalTerminal?: boolean;
+}
+
+export interface SetupAuditCheck {
+  id: string;
+  label: string;
+  status: "ready" | "missing" | "action-required";
+  detail: string;
+  autoFixAvailable: boolean;
+  toolIds: string[];
+}
+
+export interface SetupAuditToolStatus {
+  toolId: string;
+  ready: boolean;
+  blockingCheckIds: string[];
+}
+
+export interface SetupAudit {
+  workspacePath: string;
+  firstRun: boolean;
+  completed: boolean;
+  checks: SetupAuditCheck[];
+  tools: SetupAuditToolStatus[];
+  readyCount: number;
+  missingCount: number;
+  actionRequiredCount: number;
+}
+
+export interface ToolPreflight {
+  toolId: string;
+  workspacePath: string;
+  ready: boolean;
+  checks: SetupAuditCheck[];
+  readyCount: number;
+  missingCount: number;
+  actionRequiredCount: number;
 }
 
 export interface RunnerInputField {
@@ -167,7 +218,10 @@ export interface RunnerEvent {
     | "report-ready"
     | "healing-status"
     | "healing-ready"
-    | "patch-applied";
+    | "patch-applied"
+    | "install-status"
+    | "install-stdout"
+    | "install-stderr";
   runId: string;
   timestamp: string;
   payload: Record<string, unknown>;
@@ -194,6 +248,10 @@ export const healingRequestSchema = z.object({
 });
 
 export const workspaceSelectionSchema = z.object({
+  workspacePath: z.string().min(1)
+});
+
+export const toolInstallRequestSchema = z.object({
   workspacePath: z.string().min(1)
 });
 

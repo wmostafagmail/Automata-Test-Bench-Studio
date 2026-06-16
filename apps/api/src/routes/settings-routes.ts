@@ -7,6 +7,10 @@ const updateSchema = z.object({
   provider: providerConfigSchema,
   apiKey: z.string().optional()
 });
+const modelDiscoverySchema = z.object({
+  provider: providerConfigSchema,
+  apiKey: z.string().optional()
+});
 
 export async function registerSettingsRoutes(
   app: FastifyInstance,
@@ -23,5 +27,19 @@ export async function registerSettingsRoutes(
     const result = await llmSettings.upsert(parsed.data.provider, parsed.data.apiKey);
     return result;
   });
-}
 
+  app.post("/settings/llm/models", async (request, reply) => {
+    const parsed = modelDiscoverySchema.safeParse(request.body);
+    if (!parsed.success) {
+      return reply.status(400).send(parsed.error.flatten());
+    }
+
+    try {
+      const models = await llmSettings.discoverModels(parsed.data.provider, parsed.data.apiKey);
+      return { models };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Unable to load models.";
+      return reply.status(502).send({ message });
+    }
+  });
+}
