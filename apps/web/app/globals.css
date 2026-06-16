@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply min-h-screen bg-sand text-slate antialiased;
+  background-image:
+    radial-gradient(circle at top left, rgba(201, 91, 45, 0.18), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(25, 54, 45, 0.14), transparent 30%),
+    linear-gradient(135deg, #f6f0e5 0%, #f4efe4 45%, #ebe7dd 100%);
+}
+
+* {
+  scrollbar-width: thin;
+}
+
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+

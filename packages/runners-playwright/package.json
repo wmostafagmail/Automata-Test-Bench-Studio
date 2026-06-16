@@ -1,0 +1,12 @@
+{
+  "name": "@qa-suite/runners-playwright",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@qa-suite/core": "*"
+  }
+}
+
