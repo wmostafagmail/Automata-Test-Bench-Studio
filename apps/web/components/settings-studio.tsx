@@ -53,7 +53,7 @@ function SettingsCard({
 }) {
   return (
     <section
-      className={`min-h-0 overflow-hidden rounded-[24px] border border-white/80 bg-white/82 p-4 shadow-soft ${className ?? ""}`}
+      className={`min-h-0 overflow-hidden rounded-[24px] border border-white/90 bg-white p-4 shadow-soft ${className ?? ""}`}
     >
       <h2 className="text-lg font-semibold text-slate">{title}</h2>
       <div className="mt-3 min-h-0">{children}</div>
@@ -162,14 +162,14 @@ export function SettingsStudio() {
 
   return (
     <main className="flex h-full min-h-0 flex-col overflow-hidden bg-[linear-gradient(180deg,#f6f8fc_0%,#eef2f8_100%)] p-4">
-      <header className="mb-4 rounded-[26px] border border-[#d8e6f2] bg-[linear-gradient(180deg,rgba(239,247,255,0.96),rgba(228,239,249,0.92))] p-4 shadow-soft">
+      <header className="mb-4 rounded-[26px] border border-[#d8e6f2] bg-white p-4 shadow-[0_0_0_1px_rgba(216,230,242,0.95),0_18px_42px_rgba(216,230,242,0.45)]">
         <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate/48">
           Settings
         </p>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate">
           Environment & Provider Configuration
         </h1>
-        <div className="mt-3 rounded-[18px] border border-[#d7ead8] bg-[linear-gradient(180deg,rgba(242,251,244,0.96),rgba(228,242,232,0.92))] px-4 py-2.5 text-sm text-slate/72">
+        <div className="mt-3 rounded-[18px] border border-[#d7ead8] bg-white px-4 py-2.5 text-sm text-slate/72 shadow-[0_0_0_1px_rgba(215,234,216,0.95),0_12px_28px_rgba(215,234,216,0.35)]">
           {flashMessage || ""}
         </div>
       </header>
@@ -177,7 +177,7 @@ export function SettingsStudio() {
       <div className="grid min-h-0 flex-1 grid-cols-[0.78fr_1.22fr] gap-4">
         <SettingsCard
           title="Workspace"
-          className="border-[#d8e6f2] bg-[linear-gradient(180deg,rgba(239,247,255,0.96),rgba(228,239,249,0.92))]"
+          className="border-[#d8e6f2] shadow-[0_0_0_1px_rgba(216,230,242,0.95),0_18px_42px_rgba(216,230,242,0.45)]"
         >
           <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-4">
             <div>
@@ -192,14 +192,14 @@ export function SettingsStudio() {
               </label>
               <div className="mt-3 flex flex-wrap gap-2">
                 <button
-                  className="rounded-2xl border border-[#ccb8ff] bg-[#bfa8ff] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#b397ff] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-2xl border border-[#9fc5ff] bg-[#7fb3ff] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#6ea8fb] disabled:cursor-not-allowed disabled:opacity-50"
                   disabled={workspacePickerMutation.isPending}
                   onClick={() => workspacePickerMutation.mutate()}
                 >
                   {workspacePickerMutation.isPending ? "Opening" : "Browse Folder"}
                 </button>
                 <button
-                  className="rounded-2xl border border-[#ddd0ff] bg-[#f2ecff] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6d57a8] transition hover:bg-[#e8ddff] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-2xl border border-[#c9dcff] bg-[#eef5ff] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#3569b8] transition hover:bg-[#e0ecff] disabled:cursor-not-allowed disabled:opacity-50"
                   disabled={!workspaceInput || workspaceMutation.isPending}
                   onClick={() => workspaceMutation.mutate(workspaceInput)}
                 >
@@ -208,7 +208,7 @@ export function SettingsStudio() {
               </div>
             </div>
 
-            <div className="min-h-0 rounded-[22px] border border-[#d7ead8] bg-[linear-gradient(180deg,rgba(242,251,244,0.96),rgba(228,242,232,0.92))] p-4">
+            <div className="min-h-0 rounded-[22px] border border-[#d7ead8] bg-white p-4 shadow-[0_0_0_1px_rgba(215,234,216,0.95),0_16px_34px_rgba(215,234,216,0.38)]">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate/48">
                 Recent workspaces
               </p>
@@ -229,7 +229,7 @@ export function SettingsStudio() {
 
           <SettingsCard
           title="LLM Providers"
-          className="border-[#f0dfc6] bg-[linear-gradient(180deg,rgba(255,249,240,0.96),rgba(248,238,222,0.92))]"
+          className="border-[#f0dfc6] shadow-[0_0_0_1px_rgba(240,223,198,0.95),0_18px_42px_rgba(240,223,198,0.45)]"
         >
           <div className="grid h-full min-h-0 grid-cols-3 gap-3">
             {providerDefaults
@@ -237,7 +237,7 @@ export function SettingsStudio() {
               .map((provider) => (
               <div
                 key={provider.providerId}
-                className="flex min-h-0 flex-col rounded-[22px] border border-white/80 bg-white/82 p-4"
+                className="flex min-h-0 flex-col rounded-[22px] border border-[#f0dfc6] bg-white p-4 shadow-[0_0_0_1px_rgba(240,223,198,0.85),0_14px_30px_rgba(240,223,198,0.28)]"
               >
                 <div className="mb-3 flex items-center justify-between gap-2">
                   <div>
@@ -248,8 +248,8 @@ export function SettingsStudio() {
                   <span
                     className={`rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] ${
                       provider.configured
-                        ? "border border-[#ccb8ff] bg-[#bfa8ff] text-white"
-                        : "border border-[#ddd0ff] bg-[#f2ecff] text-[#6d57a8]"
+                        ? "border border-[#9fc5ff] bg-[#7fb3ff] text-white"
+                        : "border border-[#c9dcff] bg-[#eef5ff] text-[#3569b8]"
                     }`}
                   >
                     {provider.configured ? "Active" : "Inactive"}
@@ -302,7 +302,7 @@ export function SettingsStudio() {
                       </p>
                       <button
                         type="button"
-                        className="rounded-2xl border border-[#ccb8ff] bg-[#bfa8ff] px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#b397ff] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="rounded-2xl border border-[#9fc5ff] bg-[#7fb3ff] px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#6ea8fb] disabled:cursor-not-allowed disabled:opacity-50"
                         disabled={
                           providerModelsMutation.isPending &&
                           providerModelsMutation.variables === provider.providerId
@@ -335,7 +335,7 @@ export function SettingsStudio() {
                   </label>
 
                   {provider.providerId === "ollama" ? (
-                    <div className="rounded-2xl border border-[#d7ead8] bg-[linear-gradient(180deg,rgba(242,251,244,0.96),rgba(228,242,232,0.92))] px-3 py-3 text-[12px] text-[#2f7a46]">
+                    <div className="rounded-2xl border border-[#d7ead8] bg-white px-3 py-3 text-[12px] text-[#2f7a46] shadow-[0_0_0_1px_rgba(215,234,216,0.85),0_10px_24px_rgba(215,234,216,0.26)]">
                       Local Ollama endpoints do not require an API key.
                     </div>
                   ) : (
@@ -374,7 +374,7 @@ export function SettingsStudio() {
                     Mark provider as configured
                   </label>
                   <button
-                    className="rounded-2xl border border-[#ccb8ff] bg-[#bfa8ff] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#b397ff]"
+                    className="rounded-2xl border border-[#9fc5ff] bg-[#7fb3ff] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#6ea8fb]"
                     onClick={() => providerMutation.mutate(provider.providerId)}
                   >
                     Save {provider.providerId}

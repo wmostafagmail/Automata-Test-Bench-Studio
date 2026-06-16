@@ -30,14 +30,14 @@ export function AppShell({ children }: { children: ReactNode }) {
               />
             </div>
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate/55">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#c25b12]">
                 Automata
               </p>
-              <h1 className="text-lg font-semibold text-slate">Test Bench Studio</h1>
+              <h1 className="text-lg font-semibold text-[#3569b8]">Test Bench Studio</h1>
             </div>
           </div>
 
-          <nav className="flex items-center gap-2 rounded-[24px] border border-white/80 bg-white/60 p-1.5 shadow-soft">
+          <nav className="flex items-center gap-2 rounded-[24px] border border-[#d8e6f2] bg-white/75 p-1.5 shadow-[0_0_0_1px_rgba(216,230,242,0.85),0_12px_28px_rgba(216,230,242,0.22)]">
             {navItems.map((item) => {
               const active = pathname === item.href;
               return (
@@ -45,10 +45,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                   key={item.href}
                   href={item.href}
                   className={clsx(
-                    "rounded-[18px] px-4 py-2.5 transition",
+                    "inline-flex min-w-[104px] items-center justify-center rounded-[18px] px-4 py-2.5 text-center transition",
                     active
-                      ? "bg-slate text-white shadow-soft"
-                      : "bg-white/50 text-slate hover:bg-white/80"
+                      ? "border border-[#9fc5ff] bg-[#7fb3ff] text-white shadow-[0_10px_24px_rgba(127,179,255,0.28)]"
+                      : "border border-[#d8e6f2] bg-white text-[#3569b8] hover:bg-[#f4f9ff]"
                   )}
                 >
                   <span className="text-sm font-semibold">{item.label}</span>

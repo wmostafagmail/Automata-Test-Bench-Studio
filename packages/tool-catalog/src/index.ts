@@ -167,7 +167,7 @@ export const toolCatalog: TestRunnerMetadata[] = [
   },
   {
     id: "newman-api",
-    label: "Postman / Newman",
+    label: "Postman",
     category: "Backend (API)",
     status: "coming-soon",
     description: "CLI execution of Postman collections for API functional integration checks.",

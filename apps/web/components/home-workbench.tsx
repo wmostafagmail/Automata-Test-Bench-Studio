@@ -36,48 +36,63 @@ const toolFilters: Array<{
   label: string;
   groupLabel: string;
   tint: string;
+  surfaceClass: string;
 }> = [
   {
     id: "auth",
     label: "Auth",
     groupLabel: "Auth",
-    tint: "bg-[#eef8f0] text-[#2f7a46]"
+    tint: "bg-[#eef8f0] text-[#2f7a46]",
+    surfaceClass:
+      "border-[#d7ead8] bg-white shadow-[0_0_0_1px_rgba(215,234,216,0.95),0_16px_34px_rgba(215,234,216,0.4)]"
   },
   {
     id: "web",
     label: "Web",
     groupLabel: "Web",
-    tint: "bg-[#eef6ff] text-[#2d6ca3]"
+    tint: "bg-[#eef6ff] text-[#2d6ca3]",
+    surfaceClass:
+      "border-[#d8e6f2] bg-white shadow-[0_0_0_1px_rgba(216,230,242,0.95),0_16px_34px_rgba(216,230,242,0.4)]"
   },
   {
     id: "security",
     label: "Sec",
     groupLabel: "Security",
-    tint: "bg-[#fff4ea] text-[#9a5a0b]"
+    tint: "bg-[#fff4ea] text-[#9a5a0b]",
+    surfaceClass:
+      "border-[#f0dfc6] bg-white shadow-[0_0_0_1px_rgba(240,223,198,0.95),0_16px_34px_rgba(240,223,198,0.4)]"
   },
   {
     id: "backend",
     label: "API",
     groupLabel: "Backend (API)",
-    tint: "bg-[#f3efff] text-[#6750a4]"
+    tint: "bg-[#f3efff] text-[#6750a4]",
+    surfaceClass:
+      "border-[#e1d9f6] bg-white shadow-[0_0_0_1px_rgba(225,217,246,0.95),0_16px_34px_rgba(225,217,246,0.4)]"
   },
   {
     id: "mobile",
     label: "Mobile",
     groupLabel: "Mobile",
-    tint: "bg-[#fff0f4] text-[#ae4768]"
+    tint: "bg-[#fff0f4] text-[#ae4768]",
+    surfaceClass:
+      "border-[#f2d8e1] bg-white shadow-[0_0_0_1px_rgba(242,216,225,0.95),0_16px_34px_rgba(242,216,225,0.4)]"
   },
   {
     id: "database",
     label: "DB",
     groupLabel: "Database",
-    tint: "bg-[#f4f2eb] text-[#73603a]"
+    tint: "bg-[#f4f2eb] text-[#73603a]",
+    surfaceClass:
+      "border-[#e7e1cf] bg-white shadow-[0_0_0_1px_rgba(231,225,207,0.95),0_16px_34px_rgba(231,225,207,0.4)]"
   },
   {
     id: "load",
     label: "Load",
     groupLabel: "Load & Perf",
-    tint: "bg-[#edf7f7] text-[#2d7676]"
+    tint: "bg-[#edf7f7] text-[#2d7676]",
+    surfaceClass:
+      "border-[#d3ecec] bg-white shadow-[0_0_0_1px_rgba(211,236,236,0.95),0_16px_34px_rgba(211,236,236,0.4)]"
   }
 ];
 
@@ -178,11 +193,11 @@ function CompactField({
   suggestions?: string[];
 }) {
   const className =
-    "w-full rounded-2xl border border-border bg-surface px-3.5 py-2.5 text-sm text-slate outline-none transition focus:border-slate/20 focus:bg-white";
+    "w-full rounded-2xl border border-border bg-surface px-3.5 py-2 text-sm text-slate outline-none transition focus:border-slate/20 focus:bg-white";
   const showSuggestions = Boolean(suggestions && suggestions.length > 0);
 
   return (
-    <label className="block space-y-1.5">
+    <label className="block space-y-1">
       <span className="text-xs font-semibold uppercase tracking-[0.14em] text-slate/52">
         {label}
       </span>
@@ -204,7 +219,7 @@ function CompactField({
       )}
       {showSuggestions ? (
         <select
-          className="w-full rounded-2xl border border-[#d8deea] bg-white/90 px-3.5 py-2 text-[12px] text-slate outline-none transition focus:border-slate/20"
+          className="w-full rounded-2xl border border-[#d8deea] bg-white/90 px-3.5 py-1.5 text-[12px] text-slate outline-none transition focus:border-slate/20"
           value=""
           onChange={(event) => {
             if (event.target.value) {
@@ -220,7 +235,7 @@ function CompactField({
           ))}
         </select>
       ) : null}
-      {warning ? <p className="text-[11px] text-ember">{warning}</p> : null}
+      {warning ? <p className="text-[10px] leading-4 text-ember">{warning}</p> : null}
     </label>
   );
 }
@@ -237,7 +252,12 @@ function SectionCard({
   className?: string;
 }) {
   return (
-    <div className={clsx("min-h-0 overflow-hidden rounded-[24px] border border-white/80 bg-white/78 p-3.5", className)}>
+    <div
+      className={clsx(
+        "min-h-0 overflow-hidden rounded-[24px] border border-white/90 bg-white p-3.5 shadow-soft",
+        className
+      )}
+    >
       <div className="mb-3 flex items-start justify-between gap-3">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate/46">
@@ -254,25 +274,36 @@ function SectionCard({
 function CheckRow({
   label,
   detail,
-  tone
+  tone,
+  compact = false
 }: {
   label: string;
   detail: string;
   tone: "ready" | "warning" | "neutral";
+  compact?: boolean;
 }) {
   return (
     <div
       className={clsx(
-        "flex items-start gap-2 rounded-2xl border px-3 py-2 text-xs",
-        tone === "ready" && "border-[#cfe5d5] bg-[#eef8f0] text-[#1f6c39]",
+        "flex items-start gap-2 rounded-2xl border text-xs",
+        compact ? "px-3 py-1.5" : "px-3 py-2",
+        tone === "ready" &&
+          "border-[#cfe5d5] bg-white text-[#1f6c39] shadow-[0_0_0_1px_rgba(207,229,213,0.85),0_10px_24px_rgba(207,229,213,0.22)]",
         tone === "warning" && "border-amber-200 bg-[#fff7ea] text-[#9a5a0b]",
         tone === "neutral" && "border-[#d8deea] bg-surface text-slate/70"
       )}
     >
       <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-current/70" />
       <div className="min-w-0">
-        <p className="font-semibold leading-5">{label}</p>
-        <p className="mt-0.5 line-clamp-2 text-[11px] leading-4 opacity-80">{detail}</p>
+        <p className={clsx("font-semibold", compact ? "leading-4" : "leading-5")}>{label}</p>
+        <p
+          className={clsx(
+            "mt-0.5 text-[11px] opacity-80",
+            compact ? "line-clamp-1 leading-3.5" : "line-clamp-2 leading-4"
+          )}
+        >
+          {detail}
+        </p>
       </div>
     </div>
   );
@@ -694,28 +725,44 @@ export function HomeWorkbench() {
           <button
             type="button"
             disabled={workspaceMissing || installAllMutation.isPending || installableToolsRemaining === 0}
-            className="inline-flex h-9 items-center justify-center rounded-[18px] border border-[#d7ead8] bg-[#dff4e6] px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1f6c39] transition hover:bg-[#d4eddc] disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex h-9 items-center justify-center rounded-[18px] border border-[#d7ead8] bg-white px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1f6c39] shadow-[0_0_0_1px_rgba(215,234,216,0.9),0_12px_28px_rgba(215,234,216,0.24)] transition hover:bg-[#f8fdf9] disabled:cursor-not-allowed disabled:opacity-50"
             onClick={() => installAllMutation.mutate()}
           >
             Install All
           </button>
 
-          <div className="grid content-start min-h-0 flex-1 grid-cols-1 gap-1.5 overflow-hidden">
+          <div className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-hidden">
             {groupedVisibleTools.map(({ filter, tools }) => (
               <div
                 key={filter.id}
-                className={clsx("rounded-[16px] border px-2 py-1.5", filter.tint)}
+                className={clsx("flex min-h-0 flex-col rounded-[16px] border px-2 py-1.5", filter.surfaceClass)}
+                style={{ flexGrow: Math.max(tools.length, 1), flexBasis: 0 }}
               >
                 <div className="mb-1 flex items-center justify-between px-0.5">
-                  <p className="truncate text-[9px] font-semibold uppercase tracking-[0.12em]">
+                  <p className={clsx("truncate text-[9px] font-semibold uppercase tracking-[0.12em]", filter.tint.split(" ").at(-1))}>
                     {filter.groupLabel}
                   </p>
-                  <span className="rounded-full bg-white/70 px-1.5 py-0.5 text-[7px] font-semibold leading-none">
+                  <span className="rounded-full bg-surface px-1.5 py-0.5 text-[7px] font-semibold leading-none text-slate/60">
                     {tools.length}
                   </span>
                 </div>
-                <div className="grid content-start gap-1">
+                <div className="grid min-h-0 flex-1 auto-rows-fr gap-1">
                   {tools.map((tool) => {
+              const categoryTextClass = filter.tint.split(" ").at(-1);
+              const categoryBorderClass =
+                filter.id === "auth"
+                  ? "border-[#d7ead8]"
+                  : filter.id === "web"
+                    ? "border-[#d8e6f2]"
+                    : filter.id === "security"
+                      ? "border-[#f0dfc6]"
+                      : filter.id === "backend"
+                        ? "border-[#e1d9f6]"
+                        : filter.id === "mobile"
+                          ? "border-[#f2d8e1]"
+                          : filter.id === "database"
+                            ? "border-[#e7e1cf]"
+                            : "border-[#d3ecec]";
               const active = tool.id === selectedToolId;
               const selectable = tool.selectable;
               const installed = tool.installState === "installed";
@@ -740,14 +787,14 @@ export function HomeWorkbench() {
                 <div
                   key={tool.id}
                   className={clsx(
-                    "flex min-h-[32px] items-center gap-1.5 rounded-[12px] border px-1.5 py-1 transition",
+                    "flex min-h-0 items-center gap-1.5 rounded-[12px] border px-1.5 py-1.5 transition",
                     active
-                      ? "border-[#ccb8ff] bg-[#bfa8ff] text-white shadow-soft"
+                      ? "border-[#7fb3ff] bg-white shadow-[0_0_0_1px_rgba(127,179,255,0.9),0_12px_24px_rgba(127,179,255,0.28)]"
                       : canSelect
-                        ? "border-[#bde5c8] bg-[#e9f8ef] text-[#1e6b37] hover:bg-[#ddf3e4]"
+                        ? `${categoryBorderClass} bg-white hover:bg-[#fbfdff]`
                         : failed
-                          ? "border-[#d9ccff] bg-[#f2ecff] text-[#6d57a8]"
-                          : "border-white/80 bg-[#eceef2] text-slate/45"
+                          ? "border-[#f4c9a8] bg-white"
+                          : "border-[#cfd6df] bg-[#edf1f5] text-slate/72"
                   )}
                 >
                   <button
@@ -764,7 +811,7 @@ export function HomeWorkbench() {
                     <h3
                       className={clsx(
                         "truncate text-[9px] font-semibold leading-tight",
-                        active ? "text-white" : canSelect ? "text-[#1f6c39]" : "text-slate/55"
+                        canSelect ? categoryTextClass : showInstall ? "text-slate/72" : "text-slate/55"
                       )}
                     >
                       {tool.label}
@@ -775,12 +822,12 @@ export function HomeWorkbench() {
                       type="button"
                       disabled={workspaceMissing || installing || tool.installState === "installed"}
                       className={clsx(
-                        "shrink-0 min-w-[52px] rounded-full px-2 py-1 text-center text-[8px] font-semibold uppercase tracking-[0.1em] transition",
-                        active
-                          ? "bg-white/14 text-white"
+                        "shrink-0 w-[76px] rounded-full border px-2 py-1 text-center text-[8px] font-semibold uppercase tracking-[0.1em] transition",
+                        installing
+                          ? "border-[#c9dcff] bg-[#eef5ff] text-[#3569b8]"
                           : failed
-                            ? "bg-[#e8ddff] text-[#6d57a8] hover:bg-[#ddd0ff]"
-                            : "bg-[#dff4e6] text-[#1f6c39] hover:bg-[#d3efdd]",
+                            ? "border-[#f4c9a8] bg-white text-[#c25b12] hover:bg-[#fffaf5]"
+                            : "border-[#f2b7b7] bg-white text-[#b42318] hover:bg-[#fff7f7]",
                         (workspaceMissing || installing || tool.installState === "installed") &&
                           "cursor-not-allowed opacity-60"
                       )}
@@ -793,10 +840,7 @@ export function HomeWorkbench() {
                       type="button"
                       disabled={!canSelect}
                       className={clsx(
-                        "shrink-0 min-w-[52px] rounded-full px-2 py-1 text-center text-[8px] font-semibold uppercase tracking-[0.1em] disabled:cursor-not-allowed",
-                        active
-                          ? "bg-white/14 text-white"
-                          : "bg-white/75 text-[#2c7c45]"
+                        "shrink-0 w-[76px] rounded-full border border-[#bde5c8] bg-white px-2 py-1 text-center text-[8px] font-semibold uppercase tracking-[0.1em] text-[#1f6c39] disabled:cursor-not-allowed"
                       )}
                       onClick={() => {
                         if (!canSelect) {
@@ -870,11 +914,11 @@ export function HomeWorkbench() {
 
           <div className="min-h-0 flex-1">
 {centerView === "setup" ? (
-              <div className="grid h-full min-h-0 grid-rows-[176px_276px_minmax(0,1fr)] gap-4">
+              <div className="grid h-full min-h-0 grid-rows-[176px_304px_minmax(0,1fr)] gap-4">
                   <SectionCard
                     title="Project Data"
                     subtitle="Current target project and active session context."
-                    className="border-[#d8e6f2] bg-[linear-gradient(180deg,rgba(239,247,255,0.98),rgba(228,239,249,0.94))] shadow-soft"
+                    className="border-[#d8e6f2] shadow-[0_0_0_1px_rgba(216,230,242,0.95),0_18px_42px_rgba(216,230,242,0.45)]"
                   >
                     <div className="grid grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,0.8fr))] gap-3">
                       <div className="rounded-[20px] border border-white/80 bg-surface p-3">
@@ -911,9 +955,9 @@ export function HomeWorkbench() {
                   <SectionCard
                     title="Tool Parameters"
                     subtitle="Inputs and prerequisites for the selected runner."
-                    className="border-[#d7ead8] bg-[linear-gradient(180deg,rgba(242,251,244,0.98),rgba(228,242,232,0.94))] shadow-soft"
+                    className="border-[#d7ead8] shadow-[0_0_0_1px_rgba(215,234,216,0.95),0_18px_42px_rgba(215,234,216,0.45)]"
                   >
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-2 gap-2.5">
                       {(selectedTool?.requiredInputs ?? []).slice(0, 4).map((field) => (
                         <CompactField
                           key={field.key}
@@ -936,10 +980,10 @@ export function HomeWorkbench() {
                   <SectionCard
                     title="Tool Output"
                     subtitle="Latest install, run, or preflight output for the selected tool."
-                    className="border-[#f0dfc6] bg-[linear-gradient(180deg,rgba(255,249,240,0.98),rgba(248,238,222,0.94))] shadow-soft"
+                    className="border-[#f0dfc6] shadow-[0_0_0_1px_rgba(240,223,198,0.95),0_18px_42px_rgba(240,223,198,0.45)]"
                   >
                     <div className="h-full min-h-0">
-                      <div className="rounded-[20px] bg-[#111827] p-4 text-sm text-white shadow-soft">
+                      <div className="rounded-[20px] border border-[#e3e8f1] bg-white p-4 text-sm text-slate shadow-soft">
                         <pre className="h-full overflow-hidden text-[12px] leading-5">
                           {latestOutputPreview}
                         </pre>
@@ -951,7 +995,7 @@ export function HomeWorkbench() {
 
             {centerView === "console" ? (
               <div className="grid h-full min-h-0 grid-rows-[minmax(0,1fr)_110px] gap-4">
-                <div className="rounded-[24px] bg-[#111827] p-4 text-sm text-white shadow-soft">
+                <div className="rounded-[24px] border border-[#e3e8f1] bg-white p-4 text-sm text-slate shadow-soft">
                   <pre className="h-full overflow-hidden text-[12px] leading-5">
                     {terminalOutput}
                   </pre>
@@ -1001,21 +1045,21 @@ export function HomeWorkbench() {
               <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-4">
                 <div className="grid grid-cols-[minmax(0,1fr)_170px] gap-4">
                   <textarea
-                    className="min-h-[104px] rounded-[24px] border border-[#ddd0ff] bg-[linear-gradient(180deg,rgba(247,244,255,0.96),rgba(239,234,255,0.92))] px-4 py-3 text-sm text-slate outline-none transition focus:border-[#bfa8ff] focus:bg-white"
+                    className="min-h-[104px] rounded-[24px] border border-[#c9dcff] bg-[linear-gradient(180deg,rgba(244,248,255,0.96),rgba(235,242,255,0.92))] px-4 py-3 text-sm text-slate outline-none transition focus:border-[#7fb3ff] focus:bg-white"
                     placeholder="Optional repair instructions"
                     value={healingInstructions}
                     onChange={(event) => setHealingInstructions(event.target.value)}
                   />
                   <div className="flex flex-col gap-2">
                     <button
-                      className="rounded-2xl border border-[#ccb8ff] bg-[#bfa8ff] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#b397ff] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="rounded-2xl border border-[#9fc5ff] bg-[#7fb3ff] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#6ea8fb] disabled:cursor-not-allowed disabled:opacity-50"
                       disabled={!runId || !activeProvider}
                       onClick={() => healingMutation.mutate()}
                     >
                       Generate
                     </button>
                     <button
-                      className="rounded-2xl border border-[#ddd0ff] bg-[#f2ecff] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6d57a8] transition hover:bg-[#e8ddff] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="rounded-2xl border border-[#c9dcff] bg-[#eef5ff] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#3569b8] transition hover:bg-[#e0ecff] disabled:cursor-not-allowed disabled:opacity-50"
                       disabled={!healing}
                       onClick={() => applyMutation.mutate()}
                     >
@@ -1032,7 +1076,7 @@ export function HomeWorkbench() {
                       </p>
                       <p className="mt-3 text-sm leading-6 text-[#b42318]">{healingError}</p>
                     </div>
-                    <div className="rounded-[24px] border border-[#f0dfc6] bg-[linear-gradient(180deg,rgba(255,249,240,0.96),rgba(248,238,222,0.92))] p-4 text-sm text-slate/72">
+                    <div className="rounded-[24px] border border-[#f0dfc6] bg-white p-4 text-sm text-slate/72 shadow-[0_0_0_1px_rgba(240,223,198,0.95),0_18px_42px_rgba(240,223,198,0.45)]">
                       <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate/48">
                         Healing Notes
                       </p>
@@ -1045,7 +1089,7 @@ export function HomeWorkbench() {
                   </div>
                 ) : healing ? (
                   <div className="grid h-full min-h-0 grid-cols-[220px_minmax(0,1fr)] gap-4">
-                    <div className="rounded-[24px] border border-[#d8e6f2] bg-[linear-gradient(180deg,rgba(239,247,255,0.96),rgba(228,239,249,0.92))] p-4">
+                    <div className="rounded-[24px] border border-[#d8e6f2] bg-white p-4 shadow-[0_0_0_1px_rgba(216,230,242,0.95),0_18px_42px_rgba(216,230,242,0.45)]">
                       <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate/48">
                         Diagnosis
                       </p>
@@ -1076,45 +1120,48 @@ export function HomeWorkbench() {
           <SectionCard
             title="Target Project"
             subtitle={workspaceMissing ? "Workspace selection required." : "Current testing target."}
-            className="border-[#d8e6f2] bg-[linear-gradient(180deg,rgba(239,247,255,0.96),rgba(228,239,249,0.92))]"
+            className="border-[#d8e6f2] shadow-[0_0_0_1px_rgba(216,230,242,0.95),0_18px_42px_rgba(216,230,242,0.45)]"
           >
-            <p className="line-clamp-5 text-sm font-medium text-slate">
+            <p className="line-clamp-5 text-xs font-medium leading-5 text-[#3569b8]">
               {workspaceQuery.data?.workspacePath || "Missing"}
             </p>
           </SectionCard>
 
           <SectionCard
             title="Selected Tool"
-            subtitle={selectedTool?.category ?? "No category"}
-            className="border-[#f0dfc6] bg-[linear-gradient(180deg,rgba(255,249,240,0.96),rgba(248,238,222,0.92))]"
+            subtitle="Current runner context."
+            className="border-[#f0dfc6] shadow-[0_0_0_1px_rgba(240,223,198,0.95),0_18px_42px_rgba(240,223,198,0.45)]"
           >
-            <p className="text-sm font-medium text-slate">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#c25b12]">
+              {selectedTool?.category ?? "No category"}
+            </p>
+            <p className="mt-2 text-sm font-semibold text-[#8a4f12]">
               {selectedTool?.label ?? "No tool selected"}
             </p>
-            <p className="mt-2 text-xs text-slate/58">
+            <p className="mt-2 text-xs text-[#8b5e2d]">
               {activeProvider
                 ? `Provider: ${activeProvider.providerId} · ${activeProvider.model}`
                 : "Provider not set"}
             </p>
-            <p className="mt-2 text-xs text-slate/58">
+            <p className="mt-2 text-xs text-[#7a6240]">
               {selectedTool?.runnerAvailable ? "Runner can execute in-suite." : "Catalog entry only."}
             </p>
           </SectionCard>
 
           <div className="grid grid-cols-2 gap-2">
-            <div className="flex min-h-[116px] flex-col rounded-[20px] border border-[#d7ead8] bg-[linear-gradient(180deg,rgba(242,251,244,0.96),rgba(228,242,232,0.92))] p-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate/46">
+            <div className="flex min-h-[116px] flex-col rounded-[20px] border border-[#d7ead8] bg-white p-3 shadow-[0_0_0_1px_rgba(215,234,216,0.95),0_14px_32px_rgba(215,234,216,0.4)]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2f7a46]">
                 Ready Checks
               </p>
-              <p className="mt-auto text-lg font-semibold leading-none text-slate">
+              <p className="mt-auto text-lg font-semibold leading-none text-[#1f6c39]">
                 {toolPreflight?.readyCount ?? 0}
               </p>
             </div>
-            <div className="flex min-h-[116px] flex-col rounded-[20px] border border-[#f0dfc6] bg-[linear-gradient(180deg,rgba(255,249,240,0.96),rgba(248,238,222,0.92))] p-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate/46">
+            <div className="flex min-h-[116px] flex-col rounded-[20px] border border-[#f0dfc6] bg-white p-3 shadow-[0_0_0_1px_rgba(240,223,198,0.95),0_14px_32px_rgba(240,223,198,0.4)]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#c25b12]">
                 Blocking
               </p>
-              <p className="mt-auto text-lg font-semibold leading-none text-slate">
+              <p className="mt-auto text-lg font-semibold leading-none text-[#9a5a0b]">
                 {(toolPreflight?.missingCount ?? 0) + (toolPreflight?.actionRequiredCount ?? 0)}
               </p>
             </div>
@@ -1122,14 +1169,14 @@ export function HomeWorkbench() {
 
           <div className="space-y-2">
             <button
-              className="w-full rounded-2xl border border-[#ccb8ff] bg-[#bfa8ff] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#b397ff] disabled:cursor-not-allowed disabled:border-[#e4dafc] disabled:bg-[#f3eeff] disabled:text-[#b3a5d9]"
+              className="w-full rounded-2xl border border-[#9fc5ff] bg-[#7fb3ff] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#6ea8fb] disabled:cursor-not-allowed disabled:border-[#d7e7ff] disabled:bg-[#eef5ff] disabled:text-[#9ab5d8]"
               disabled={!selectedTool?.runnerAvailable || workspaceMissing}
               onClick={() => runMutation.mutate()}
             >
               Run Test
             </button>
             <button
-              className="w-full rounded-2xl border border-[#ddd0ff] bg-[#f2ecff] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6d57a8] transition hover:bg-[#e8ddff] disabled:cursor-not-allowed disabled:border-[#ece4ff] disabled:bg-[#f7f4ff] disabled:text-[#b9afd4]"
+              className="w-full rounded-2xl border border-[#c9dcff] bg-[#eef5ff] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#3569b8] transition hover:bg-[#e0ecff] disabled:cursor-not-allowed disabled:border-[#dce8fb] disabled:bg-[#f5f9ff] disabled:text-[#a4b6d2]"
               disabled={!runId}
               onClick={() => rerunMutation.mutate()}
             >
@@ -1140,16 +1187,17 @@ export function HomeWorkbench() {
           <SectionCard
             title="System Readiness"
             subtitle="Machine-level checks shared across tools."
-            className="mt-auto bg-[#eef8f0]"
+            className="mt-auto border-[#d7ead8] shadow-[0_0_0_1px_rgba(215,234,216,0.95),0_18px_42px_rgba(215,234,216,0.45)]"
           >
             <div className="grid grid-cols-[minmax(0,1fr)_104px] items-center gap-2">
-              <p className="text-sm leading-6 font-medium text-[#3c8a58]">
-                {setupAudit?.readyCount ?? 0} ready · {setupAudit?.missingCount ?? 0} missing
-              </p>
+              <div className="text-sm leading-6 font-medium text-[#3c8a58]">
+                <p>{setupAudit?.readyCount ?? 0} ready</p>
+                <p>{setupAudit?.missingCount ?? 0} missing</p>
+              </div>
               <button
                 type="button"
                 disabled={workspaceMissing || setupBootstrapMutation.isPending}
-                className="inline-flex h-9 min-w-[104px] items-center justify-center rounded-full border border-[#ccb8ff] bg-[#bfa8ff] px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#b397ff] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-9 min-w-[104px] items-center justify-center rounded-full border border-[#9fc5ff] bg-[#7fb3ff] px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#6ea8fb] disabled:cursor-not-allowed disabled:opacity-50"
                 onClick={() => setupBootstrapMutation.mutate()}
               >
                 Prepare
@@ -1178,15 +1226,16 @@ export function HomeWorkbench() {
           <SectionCard
             title="Tool Preflight"
             subtitle="Selected runner prerequisites before install or run."
-            className="bg-white/78"
+            className="border-[#d8deea] shadow-[0_0_0_1px_rgba(216,222,234,0.95),0_18px_42px_rgba(216,222,234,0.45)]"
           >
             <div className="grid grid-cols-[minmax(0,1fr)_104px] items-center gap-2">
-              <p className="text-sm leading-6 font-medium text-slate/80">
-                {toolPreflight?.readyCount ?? 0} ready · {toolPreflight?.missingCount ?? 0} missing
-              </p>
+              <div className="text-sm leading-6 font-medium text-slate/80">
+                <p>{toolPreflight?.readyCount ?? 0} ready</p>
+                <p>{toolPreflight?.missingCount ?? 0} missing</p>
+              </div>
               <button
                 type="button"
-                className="inline-flex h-9 min-w-[104px] items-center justify-center rounded-full border border-[#ccb8ff] bg-[#bfa8ff] px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#b397ff]"
+                className="inline-flex h-9 min-w-[104px] items-center justify-center rounded-full border border-[#9fc5ff] bg-[#7fb3ff] px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#6ea8fb]"
                 onClick={() => toolPreflightQuery.refetch()}
               >
                 Run
@@ -1199,6 +1248,7 @@ export function HomeWorkbench() {
                     key={check.id}
                     label={check.label}
                     detail={check.detail}
+                    compact
                     tone={
                       check.status === "ready"
                         ? "ready"
@@ -1212,6 +1262,7 @@ export function HomeWorkbench() {
                 <CheckRow
                   label="Preflight unavailable"
                   detail="Run the check again to load selected tool prerequisites."
+                  compact
                   tone="neutral"
                 />
               )}
