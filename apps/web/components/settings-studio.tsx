@@ -245,7 +245,13 @@ export function SettingsStudio() {
                       {provider.providerId}
                     </h3>
                   </div>
-                  <span className="rounded-full border border-[#ddd0ff] bg-[#f2ecff] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6d57a8]">
+                  <span
+                    className={`rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] ${
+                      provider.configured
+                        ? "border border-[#ccb8ff] bg-[#bfa8ff] text-white"
+                        : "border border-[#ddd0ff] bg-[#f2ecff] text-[#6d57a8]"
+                    }`}
+                  >
                     {provider.configured ? "Active" : "Inactive"}
                   </span>
                 </div>
