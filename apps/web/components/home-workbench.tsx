@@ -179,10 +179,7 @@ function CompactField({
 }) {
   const className =
     "w-full rounded-2xl border border-border bg-surface px-3.5 py-2.5 text-sm text-slate outline-none transition focus:border-slate/20 focus:bg-white";
-  const dataListId =
-    suggestions && suggestions.length > 0
-      ? `suggestions-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`
-      : undefined;
+  const showSuggestions = Boolean(suggestions && suggestions.length > 0);
 
   return (
     <label className="block space-y-1.5">
@@ -201,17 +198,27 @@ function CompactField({
         <input
           className={className}
           value={value}
-          list={dataListId}
           placeholder={placeholder}
           onChange={(event) => onChange(event.target.value)}
         />
       )}
-      {dataListId ? (
-        <datalist id={dataListId}>
+      {showSuggestions ? (
+        <select
+          className="w-full rounded-2xl border border-[#d8deea] bg-white/90 px-3.5 py-2 text-[12px] text-slate outline-none transition focus:border-slate/20"
+          value=""
+          onChange={(event) => {
+            if (event.target.value) {
+              onChange(event.target.value);
+            }
+          }}
+        >
+          <option value="">Suggested commands</option>
           {suggestions?.map((suggestion) => (
-            <option key={suggestion} value={suggestion} />
+            <option key={suggestion} value={suggestion}>
+              {suggestion}
+            </option>
           ))}
-        </datalist>
+        </select>
       ) : null}
       {warning ? <p className="text-[11px] text-ember">{warning}</p> : null}
     </label>
