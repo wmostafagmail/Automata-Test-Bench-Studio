@@ -742,11 +742,11 @@ export function HomeWorkbench() {
                   className={clsx(
                     "flex min-h-[32px] items-center gap-1.5 rounded-[12px] border px-1.5 py-1 transition",
                     active
-                      ? "border-[#ffbe82] bg-[#ffb36b] text-white shadow-soft"
+                      ? "border-[#ccb8ff] bg-[#bfa8ff] text-white shadow-soft"
                       : canSelect
                         ? "border-[#bde5c8] bg-[#e9f8ef] text-[#1e6b37] hover:bg-[#ddf3e4]"
                         : failed
-                          ? "border-[#ffd3b0] bg-[#fff2e3] text-[#b86721]"
+                          ? "border-[#d9ccff] bg-[#f2ecff] text-[#6d57a8]"
                           : "border-white/80 bg-[#eceef2] text-slate/45"
                   )}
                 >
@@ -779,7 +779,7 @@ export function HomeWorkbench() {
                         active
                           ? "bg-white/14 text-white"
                           : failed
-                            ? "bg-[#ffddb8] text-[#b86721] hover:bg-[#ffd2a1]"
+                            ? "bg-[#e8ddff] text-[#6d57a8] hover:bg-[#ddd0ff]"
                             : "bg-[#dff4e6] text-[#1f6c39] hover:bg-[#d3efdd]",
                         (workspaceMissing || installing || tool.installState === "installed") &&
                           "cursor-not-allowed opacity-60"
@@ -1001,21 +1001,21 @@ export function HomeWorkbench() {
               <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-4">
                 <div className="grid grid-cols-[minmax(0,1fr)_170px] gap-4">
                   <textarea
-                    className="min-h-[104px] rounded-[24px] border border-[#f0dfc6] bg-[linear-gradient(180deg,rgba(255,249,240,0.96),rgba(248,238,222,0.92))] px-4 py-3 text-sm text-slate outline-none transition focus:border-[#ffbe82] focus:bg-white"
+                    className="min-h-[104px] rounded-[24px] border border-[#ddd0ff] bg-[linear-gradient(180deg,rgba(247,244,255,0.96),rgba(239,234,255,0.92))] px-4 py-3 text-sm text-slate outline-none transition focus:border-[#bfa8ff] focus:bg-white"
                     placeholder="Optional repair instructions"
                     value={healingInstructions}
                     onChange={(event) => setHealingInstructions(event.target.value)}
                   />
                   <div className="flex flex-col gap-2">
                     <button
-                      className="rounded-2xl border border-[#ffbe82] bg-[#ffb36b] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#ffab5b] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="rounded-2xl border border-[#ccb8ff] bg-[#bfa8ff] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#b397ff] disabled:cursor-not-allowed disabled:opacity-50"
                       disabled={!runId || !activeProvider}
                       onClick={() => healingMutation.mutate()}
                     >
                       Generate
                     </button>
                     <button
-                      className="rounded-2xl border border-[#ffd5b0] bg-[#ffe8d3] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#b86721] transition hover:bg-[#ffdfc1] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="rounded-2xl border border-[#ddd0ff] bg-[#f2ecff] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6d57a8] transition hover:bg-[#e8ddff] disabled:cursor-not-allowed disabled:opacity-50"
                       disabled={!healing}
                       onClick={() => applyMutation.mutate()}
                     >
@@ -1122,14 +1122,14 @@ export function HomeWorkbench() {
 
           <div className="space-y-2">
             <button
-              className="w-full rounded-2xl border border-[#ffd5b0] bg-[#ffc891] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8e4a12] transition hover:bg-[#ffbd7b] disabled:cursor-not-allowed disabled:border-[#f6ddc2] disabled:bg-[#f8ebdc] disabled:text-[#bfa48b]"
+              className="w-full rounded-2xl border border-[#ccb8ff] bg-[#bfa8ff] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#b397ff] disabled:cursor-not-allowed disabled:border-[#e4dafc] disabled:bg-[#f3eeff] disabled:text-[#b3a5d9]"
               disabled={!selectedTool?.runnerAvailable || workspaceMissing}
               onClick={() => runMutation.mutate()}
             >
               Run Test
             </button>
             <button
-              className="w-full rounded-2xl border border-[#ffd5b0] bg-[#ffe8d3] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#b86721] transition hover:bg-[#ffdfc1] disabled:cursor-not-allowed disabled:border-[#f3e5d6] disabled:bg-[#fbf3ea] disabled:text-[#c7b5a2]"
+              className="w-full rounded-2xl border border-[#ddd0ff] bg-[#f2ecff] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6d57a8] transition hover:bg-[#e8ddff] disabled:cursor-not-allowed disabled:border-[#ece4ff] disabled:bg-[#f7f4ff] disabled:text-[#b9afd4]"
               disabled={!runId}
               onClick={() => rerunMutation.mutate()}
             >
@@ -1149,7 +1149,7 @@ export function HomeWorkbench() {
               <button
                 type="button"
                 disabled={workspaceMissing || setupBootstrapMutation.isPending}
-                className="inline-flex h-9 min-w-[104px] items-center justify-center rounded-full border border-[#ffbe82] bg-[#ffb36b] px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#ffab5b] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-9 min-w-[104px] items-center justify-center rounded-full border border-[#ccb8ff] bg-[#bfa8ff] px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#b397ff] disabled:cursor-not-allowed disabled:opacity-50"
                 onClick={() => setupBootstrapMutation.mutate()}
               >
                 Prepare
@@ -1186,7 +1186,7 @@ export function HomeWorkbench() {
               </p>
               <button
                 type="button"
-                className="inline-flex h-9 min-w-[104px] items-center justify-center rounded-full border border-[#ffbe82] bg-[#ffb36b] px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#ffab5b]"
+                className="inline-flex h-9 min-w-[104px] items-center justify-center rounded-full border border-[#ccb8ff] bg-[#bfa8ff] px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#b397ff]"
                 onClick={() => toolPreflightQuery.refetch()}
               >
                 Run

@@ -10,7 +10,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ember: "#c95b2d",
+        ember: "#7a5ccf",
         border: "rgba(15, 23, 42, 0.08)",
         panel: "rgba(249, 250, 252, 0.78)",
         sidebar: "rgba(244, 246, 250, 0.82)",

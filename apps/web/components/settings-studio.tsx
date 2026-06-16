@@ -192,14 +192,14 @@ export function SettingsStudio() {
               </label>
               <div className="mt-3 flex flex-wrap gap-2">
                 <button
-                  className="rounded-2xl border border-[#ffbe82] bg-[#ffb36b] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#ffab5b] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-2xl border border-[#ccb8ff] bg-[#bfa8ff] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#b397ff] disabled:cursor-not-allowed disabled:opacity-50"
                   disabled={workspacePickerMutation.isPending}
                   onClick={() => workspacePickerMutation.mutate()}
                 >
                   {workspacePickerMutation.isPending ? "Opening" : "Browse Folder"}
                 </button>
                 <button
-                  className="rounded-2xl border border-[#ffd5b0] bg-[#ffe8d3] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#b86721] transition hover:bg-[#ffdfc1] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-2xl border border-[#ddd0ff] bg-[#f2ecff] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6d57a8] transition hover:bg-[#e8ddff] disabled:cursor-not-allowed disabled:opacity-50"
                   disabled={!workspaceInput || workspaceMutation.isPending}
                   onClick={() => workspaceMutation.mutate(workspaceInput)}
                 >
@@ -245,7 +245,7 @@ export function SettingsStudio() {
                       {provider.providerId}
                     </h3>
                   </div>
-                  <span className="rounded-full border border-[#ffd5b0] bg-[#ffe8d3] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#b86721]">
+                  <span className="rounded-full border border-[#ddd0ff] bg-[#f2ecff] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6d57a8]">
                     {provider.configured ? "Active" : "Inactive"}
                   </span>
                 </div>
@@ -296,7 +296,7 @@ export function SettingsStudio() {
                       </p>
                       <button
                         type="button"
-                        className="rounded-2xl border border-[#ffbe82] bg-[#ffb36b] px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#ffab5b] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="rounded-2xl border border-[#ccb8ff] bg-[#bfa8ff] px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#b397ff] disabled:cursor-not-allowed disabled:opacity-50"
                         disabled={
                           providerModelsMutation.isPending &&
                           providerModelsMutation.variables === provider.providerId
@@ -368,7 +368,7 @@ export function SettingsStudio() {
                     Mark provider as configured
                   </label>
                   <button
-                    className="rounded-2xl border border-[#ffbe82] bg-[#ffb36b] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#ffab5b]"
+                    className="rounded-2xl border border-[#ccb8ff] bg-[#bfa8ff] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#b397ff]"
                     onClick={() => providerMutation.mutate(provider.providerId)}
                   >
                     Save {provider.providerId}
